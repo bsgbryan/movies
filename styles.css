@@ -1,0 +1,209 @@
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: row;
+  background-color: black;
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+section {
+  height: 100vh;
+  width: 300px;
+  background-color: #333;
+  overflow-x: hidden;
+  overflow-y: scroll;
+}
+
+form[name=find-by-title],
+form[name=find-by-year],
+form[name=find-by-genres],
+form[name=fields],
+form[name=paginator] {
+  padding: .5rem;
+}
+
+form[name=find-by-title],
+form[name=find-by-genres],
+form[name=paginator] #page-details,
+form[name=paginator] #pager {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+form[name=find-by-title] {
+  margin-top: 1rem;
+}
+
+form[name=find-by-year] {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+form[name=fields] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+form[name=fields] label {
+  color: #ddf;
+  margin-top: .25rem;
+  margin-bottom: .25rem;
+}
+
+form[name=fields] label:hover {
+  cursor: pointer;
+}
+
+form[name=find-by-title] input,
+form[name=find-by-genres] input {
+  margin-right: .5rem;
+}
+
+form[name=find-by-year] button,
+form[name=find-by-year] select {
+  height: fit-content;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+form[name=find-by-year] button {
+  height: fit-content;
+  width: 50px;
+  margin-left: .5rem;
+  margin-right: .5rem;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+form[name=find-by-year] select {
+  margin-left: 1rem;
+  margin-right: 1rem;
+}
+
+form[name=fields] input,
+form[name=find-by-year] input {
+  display: none;
+}
+
+form[name=fields] label,
+form[name=find-by-year] label {
+  padding: .5rem 1rem;
+}
+
+form[name=fields] input:checked + label,
+form[name=find-by-year] input:checked + label {
+  background-color: #444;
+  border-radius: .5rem;
+}
+
+form[name=paginator] #page-details > * {
+  margin-left: 1rem;
+  margin-right: 1rem;
+}
+
+form[name=paginator] #page-details label {
+  color: #ddf;
+}
+
+form[name=paginator] #pager button {
+  font-size: 2rem;
+  background-color: transparent;
+  border: none;
+}
+
+form[name=paginator] #pager h3 {
+  color: #ddf;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+#results {
+  height: calc(100vh - 2rem);
+  width: calc(100% - 300px);
+  overflow-x: hidden;
+  overflow-y: scroll;
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(250px, 100%), 1fr)
+  );
+  grid-gap: 1rem;
+  grid-template-rows: masonry;
+  grid-auto-flow: dense;
+  background-color: #222;
+}
+
+#results,
+#results ul {
+  list-style: none;
+}
+
+#results,
+#results ul,
+#results dd {
+  margin: 0;
+}
+
+#results ul,
+#results dd {
+  margin: 0;
+  padding-left: 0;
+}
+
+#results dt,
+#results dd {
+  padding-top: .5rem;
+  padding-bottom: .5rem;
+}
+
+#results dd {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+#results dt {
+  background-color: black;
+  font-weight: bolder;
+  padding-left: .5rem;
+}
+
+#results dt:first-child {
+  border-top-left-radius: .5rem;
+  border-top-right-radius: .5rem;
+}
+
+#results dd:last-child {
+  border-bottom-left-radius: .5rem;
+  border-bottom-right-radius: .5rem;
+}
+
+#results li {
+  background-color: #111;
+  border-radius: .5rem;
+  color: #ddd;
+}
+
+#results .genres li {
+  display: inline-block;
+}
+
+#results .genres li:not(:first-child) {
+  margin-left: .25rem;
+}
+
+#results .genres li::after {
+  content: ',';
+}
+
+#results .genres li:last-child::after {
+  content: '';
+}

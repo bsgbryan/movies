@@ -28,7 +28,8 @@
     "noPropertyAccessFromIndexSignature": false,
 
     "paths": {
-      "movies:*": ["./ReST/*"]
+      "movies:*": ["./ReST/*"],
+      "ws:*": ["./WebSocket/*"]
     }
   }
 }

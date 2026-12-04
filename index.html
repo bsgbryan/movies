@@ -3,9 +3,70 @@
   <head>
     <meta charset="utf-8">
     <title>Movies!</title>
+    <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <h1>Movies!</h1>
+    <section>
+      <form name="find-by-title">
+        <input name="title" type="text" placeholder="title" />
+        <button type="submit">Find</button>
+      </form>
+      <form name="find-by-year">
+        <select name="year">
+        </select>
+        <input type="radio" id="year-ascending" name="year-sort" value="ascending" checked />
+        <label for="year-ascending">🔼</label>
+        <input type="radio" id="year-decending" name="year-sort" value="decending" />
+        <label for="year-decending">🔽</label>
+        <button type="submit">Find</button>
+      </form>
+      <form name="find-by-genres">
+        <input type="text" name="genres" placeholder="Crime, Action, Drama">
+        <button type="submit">Find</button>
+      </form>
+      <form name="fields">
+        <input type="checkbox" id="movie-id" name="movie-id" value="movieId" checked />
+        <label for="movie-id">movie id</label>
+        <input type="checkbox" id="imdb-id" name="imdb-id" value="imdbId" />
+        <label for="imdb-id">imdb id</label>
+        <input type="checkbox" id="movie-title" name="movie-title" value="title" checked />
+        <label for="movie-title">title</label>
+        <input type="checkbox" id="overview" name="overview" value="overview" />
+        <label for="overview">overview</label>
+        <input type="checkbox" id="production-companies" name="production-companies" value="productionCompanies" />
+        <label for="production-companies">productionCompanies</label>
+        <input type="checkbox" id="release-date" name="release-date" value="releaseDate" />
+        <label for="release-date">releaseDate</label>
+        <input type="checkbox" id="budget" name="budget" value="budget" />
+        <label for="budget">budget</label>
+        <input type="checkbox" id="revenue" name="revenue" value="revenue" />
+        <label for="revenue">revenue</label>
+        <input type="checkbox" id="runtime" name="runtime" value="runtime" />
+        <label for="runtime">runtime</label>
+        <input type="checkbox" id="language" name="language" value="language" />
+        <label for="language">language</label>
+        <input type="checkbox" id="genres" name="genres" value="genres" />
+        <label for="genres">genres</label>
+        <input type="checkbox" id="movie-status" name="movie-status" value="status" />
+        <label for="movie-status">status</label>
+      </form>
+      <form name="paginator">
+        <div id="page-details">
+          <label for="size">Page Size</label>
+          <select name="size" id="size">
+            <option>50</option>
+            <option>25</option>
+            <option>10</option>
+          </select>
+          <button type="submit">Get All</button>
+        </div>
+        <div id="pager">
+          <button id="previous">◀️</button>
+          <h3 id="current">1</h3>
+          <button id="next">▶️</button>
+        </div>
+      </form>
+    </section>
     <ul id="results"></ul>
   </body>
   <script src="/logic.js"></script>
